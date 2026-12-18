@@ -6,28 +6,29 @@ on:
       - main
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
+    container:
+      image: ghcr.io/astral-sh/uv:debian
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
         with:
-          python-version: ${{ matrix.python-version }}
+          persist-credentials: false
 
-      - name: Install dependencies
-        run: pip install --editable .[dev]
+      - run: uv sync
 
       - name: Build site
         # By GitHub pages convention, will be mounted as a subdirectory of my
         # domain, so need to set custom prefix
-        run: python water_filling/static.py --prefix "/water_filling.py"
+        run: uv run python water_filling/static.py --prefix "/water_filling.py"
 
       - name: Show site contents
-        run: tree static/
+        run: ls -lah static/**/*
 
       - name: Upload static files as artifact
         id: deployment
