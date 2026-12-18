@@ -28,7 +28,7 @@ jobs:
         run: uv run python water_filling/static.py --prefix "/water_filling.py"
 
       - name: Show site contents
-        run: ls -lah static/**/*
+        run: tree ./static
 
       - name: Upload static files as artifact
         id: deployment
