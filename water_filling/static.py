@@ -9,6 +9,7 @@ solution for this known instance. Random instances are disabled.
 import asyncio
 from pathlib import Path
 
+import anyio
 import numpy as np
 from microdot.jinja import Template
 
@@ -64,8 +65,8 @@ async def main(build_dir=Path(__file__).parent.parent / "static"):
     contents = await asyncio.gather(*coros)
 
     for dest, content in zip(dests, contents):
-        with open(dest, "w") as f:
-            f.write(content)
+        async with await anyio.open_file(dest, "w") as f:
+            await f.write(content)
         print(f"{dest}: Wrote {len(content)} chars")
 
 
