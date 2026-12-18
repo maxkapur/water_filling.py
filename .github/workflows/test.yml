@@ -12,6 +12,6 @@ jobs:
         with:
           persist-credentials: false
       - run: uv sync
-      - run: ruff format --check
-      - run: ruff check
-      - run: pytest
+      - run: uv run ruff format --check
+      - run: uv run ruff check
+      - run: uv run pytest
