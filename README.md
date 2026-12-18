@@ -29,9 +29,8 @@ Pages](https://maxkapur.com/water_filling.py/).
 
 ```shell
 # Create/activate a venv
-python -m venv venv
-source ./venv/bin/activate.fish  # or appropriate command for your shell
-python -m pip install --editable .[dev]
+uv sync
+source ./.venv/bin/activate.fish  # or appropriate command for your shell
 python -m pytest  # run tests
 python -m water_filling  # serve to localhost
 ```
