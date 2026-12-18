@@ -36,6 +36,6 @@ def test_fulfill_as_json_serializable_with_cache(mock_db, triple):
         np.asanyarray(triple.heights), np.asanyarray(triple.volume)[()]
     )
     assert res2["cached"] is True
-    for key in res.keys():
+    for key in res:
         if key != "cached":
             assert res[key] == res2[key]

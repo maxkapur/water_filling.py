@@ -27,7 +27,7 @@ def fulfill_as_json_serializable_skip_cache(heights, volume):
     """
     matplotlib.use("svg")  # Allows starting in non-main thread
     level = numerics.level(heights, volume)
-    fig, ax = visualize(heights, level)
+    fig, _ax = visualize(heights, level)
     with io.StringIO() as buf:
         fig.savefig(buf, format="svg", transparent=True, bbox_inches="tight")
         svg_data = buf.getvalue()
@@ -41,7 +41,7 @@ def fulfill_as_json_serializable_with_cache(heights, volume):
     Wraps `fulfill_as_json_serializable_skip_cache()` with a sqlite3 disk cache.
     """
     assert isinstance(heights, np.ndarray)
-    assert isinstance(volume, np.floating) or isinstance(volume, np.integer)
+    assert isinstance(volume, (np.floating, np.integer))
     heights_bytes = heights.tobytes()
     volume_bytes = volume.tobytes()
 

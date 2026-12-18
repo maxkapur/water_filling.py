@@ -7,7 +7,7 @@ from microdot.test_client import TestClient
 from water_filling import database
 from water_filling.interface import app
 
-WaterFillingTriple = namedtuple("WaterFillingTriple", "heights volume level".split())
+WaterFillingTriple = namedtuple("WaterFillingTriple", ["heights", "volume", "level"])
 
 
 @pytest.fixture(

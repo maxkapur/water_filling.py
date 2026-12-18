@@ -94,7 +94,7 @@ def to_english(vec_or_scalar):
 def to_json_serializable_dict(heights, volume, level, svg_data):
     """Format given problem and solution as a JSON-serializable dict."""
     assert isinstance(heights, np.ndarray)
-    assert isinstance(volume, np.floating) or isinstance(volume, np.integer)
+    assert isinstance(volume, (np.floating, np.integer))
     # Narrower type because we know this was returned from our function
     assert isinstance(level, np.float64)
     assert isinstance(svg_data, str)
@@ -106,7 +106,7 @@ def to_json_serializable_dict(heights, volume, level, svg_data):
         "heights_repr": to_english(heights),
         "volume_repr": to_english(volume),
         # Computed value may be a crazy decimal, so truncate it
-        "level_repr": "%.2f" % level,
+        "level_repr": f"{level:.2f}",
         "svg": svg_data,
         "permalink": to_path(heights, volume),
         # Default values; called will update if needed
