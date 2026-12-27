@@ -492,11 +492,11 @@ wheels = [
 
 [[package]]
 name = "microdot"
-version = "2.8.0"
+version = "2.8.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/e4/c7/562c5acd4ada6557e290591744f8f44b9acfc459639f8a31d325cf20b192/microdot-2.8.0.tar.gz", hash = "sha256:6df12ce0c0cdf2a8a0d8d23a4038f37612dd853f76f7e02e01ed92a8974e7e67", size = 95799, upload-time = "2026-11-15T18:43:41.539Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/02/94/1ae154d8e3a1cf917b4997457e66eecf023b048a6975d22aaab92f406c0a/microdot-2.8.1.tar.gz", hash = "sha256:7c727904c0821524293eaad071f6e192c72e7ff28983f502a15b63fbaa059eb5", size = 93243, upload-time = "2026-12-22T15:56:27.587Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ba/89/35a7e699c46e8e16882ea6a8b94c9a6db46c50677a7f8e3838fa2b7e134c/microdot-2.8.0-py3-none-any.whl", hash = "sha256:2206aa4477fbf7046389739c4667b308ad8d688719d1391fca1dab4a8044fc1f", size = 53806, upload-time = "2026-11-15T18:43:39.952Z" },
+    { url = "https://files.pythonhosted.org/packages/28/ce/495128513cbac263ad9d61ffeb74325c0407ce086ef594a7e3f10d9f76c7/microdot-2.8.1-py3-none-any.whl", hash = "sha256:496bf915db819c1ac97c8b1fb7ecc1851b60e0c6af84bfe3219af59f5f659143", size = 53897, upload-time = "2026-12-22T15:56:26.375Z" },
 ]
 
 [[package]]
